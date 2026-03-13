@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bernardo Eguiguren — GTM Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #161616;
+      --border: rgba(255,255,255,0.07);
+      --lime: #b4ff64;
+      --lime-dim: rgba(180,255,100,0.12);
+      --text: #e8e8e8;
+      --text-dim: #888;
+      --text-muted: #555;
+      --serif: 'DM Serif Display', serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; cursor: none; }
+    .cursor { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transition: transform 0.1s ease; mix-blend-mode: difference; }
+    .cursor-ring { width: 32px; height: 32px; border: 1px solid rgba(180,255,100,0.4); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transition: all 0.15s ease; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.35; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: rgba(10,10,10,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--lime); letter-spacing: 0.1em; text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta { font-family: var(--mono); font-size: 12px; color: var(--bg); background: var(--lime); padding: 8px 20px; text-decoration: none; letter-spacing: 0.06em; transition: opacity 0.2s; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 48px 80px; position: relative; overflow: hidden; }
+    .hero-bg-line { position: absolute; top: 0; right: 120px; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, var(--border), transparent); }
+    .hero-bg-line2 { position: absolute; top: 0; right: 280px; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.03), transparent); }
+    .hero-dot { position: absolute; top: 40%; right: 120px; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; transform: translateX(-2.5px); box-shadow: 0 0 20px var(--lime), 0 0 60px rgba(180,255,100,0.3); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:translateX(-2.5px) scale(1)}50%{opacity:0.6;transform:translateX(-2.5px) scale(1.5)} }
+    .hero-status { font-family: var(--mono); font-size: 12px; color: var(--lime); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; opacity: 0; animation: fadeInUp 0.7s 0.1s ease forwards; }
+    .hero-status::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+    .hero h1 { font-family: var(--serif); font-size: clamp(52px,8vw,120px); line-height: 0.92; font-weight: 400; letter-spacing: -0.02em; max-width: 900px; margin-bottom: 40px; opacity: 0; animation: fadeInUp 0.7s 0.2s ease forwards; }
+    .hero h1 em { font-style: italic; color: var(--lime); }
+    .hero-sub { display: flex; align-items: flex-start; gap: 60px; max-width: 820px; opacity: 0; animation: fadeInUp 0.7s 0.3s ease forwards; }
+    .hero-desc { font-size: 16px; color: var(--text-dim); line-height: 1.75; max-width: 480px; font-weight: 300; }
+    .hero-desc strong { color: var(--text); font-weight: 400; }
+    .hero-meta { display: flex; flex-direction: column; gap: 14px; min-width: 200px; }
+    .hero-meta-item { font-family: var(--mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; }
+    .hero-meta-item span { color: var(--text-dim); display: block; }
+    .hero-scroll { position: absolute; bottom: 40px; right: 48px; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; }
+    .hero-scroll::after { content: ''; width: 1px; height: 48px; background: linear-gradient(to bottom, var(--text-muted), transparent); }
+    @keyframes fadeInUp { to{opacity:1;transform:translateY(0)} }
+
+    .stats { border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); }
+    .stat-item { background: var(--bg); padding: 44px 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+    .stat-item:hover { background: var(--bg2); }
+    .stat-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--lime); transition: width 0.4s ease; }
+    .stat-item:hover::after { width: 100%; }
+    .stat-num { font-family: var(--serif); font-size: clamp(32px,4vw,60px); line-height: 1; color: var(--lime); font-weight: 400; margin-bottom: 12px; }
+    .stat-label { font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.6; }
+
+    .section { padding: 100px 48px; }
+    .section-label { font-family: var(--mono); font-size: 11px; color: var(--lime); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+    .section-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 64px; }
+    .section-title em { font-style: italic; color: var(--lime); }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: start; }
+    .about-text { font-size: 17px; color: var(--text-dim); line-height: 1.85; font-weight: 300; }
+    .about-text strong { color: var(--text); font-weight: 400; }
+    .about-aside { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+    .about-aside-item { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+    .about-aside-item:last-child { border-bottom: none; }
+    .aside-label { font-family: var(--mono); font-size: 10px; color: var(--lime); letter-spacing: 0.15em; text-transform: uppercase; }
+    .aside-value { font-size: 14px; color: var(--text-dim); font-weight: 300; }
+
+    .workflows-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--border); }
+    .workflow-card { background: var(--bg); padding: 48px; position: relative; overflow: hidden; transition: background 0.3s; }
+    .workflow-card:hover { background: var(--bg2); }
+    .workflow-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--lime); transition: height 0.4s ease; }
+    .workflow-card:hover::before { height: 100%; }
+    .workflow-num { font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 20px; text-transform: uppercase; }
+    .workflow-title { font-family: var(--serif); font-size: 24px; font-weight: 400; margin-bottom: 14px; line-height: 1.2; }
+    .workflow-desc { font-size: 14px; color: var(--text-dim); line-height: 1.7; font-weight: 300; margin-bottom: 24px; }
+    .workflow-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; padding: 3px 9px; border: 1px solid var(--border); color: var(--text-muted); text-transform: uppercase; transition: all 0.2s; }
+    .workflow-card:hover .tag { border-color: rgba(180,255,100,0.2); color: rgba(180,255,100,0.7); }
+
+    .workflow-card-more { background: var(--bg); padding: 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; text-decoration: none; }
+    .workflow-card-more:hover { background: var(--lime-dim); border-color: rgba(180,255,100,0.25); }
+    .more-label { font-family: var(--serif); font-size: 34px; font-weight: 400; font-style: italic; color: var(--text-dim); }
+    .more-sub { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+    .more-arrow { font-family: var(--mono); font-size: 13px; color: var(--lime); letter-spacing: 0.06em; margin-top: 8px; }
+
+    .stack-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stack-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); }
+    .stack-item { background: var(--bg2); padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s; }
+    .stack-item:hover { background: var(--bg3); }
+    .stack-category { font-family: var(--mono); font-size: 10px; color: var(--lime); letter-spacing: 0.15em; text-transform: uppercase; }
+    .stack-tools { font-size: 14px; color: var(--text-dim); font-weight: 300; line-height: 1.7; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 48px; }
+    .process-step { position: relative; }
+    .process-step::after { content: '→'; position: absolute; right: -28px; top: 6px; font-family: var(--mono); color: var(--text-muted); font-size: 14px; }
+    .process-step:last-child::after { display: none; }
+    .process-num { font-family: var(--mono); font-size: 11px; color: var(--lime); letter-spacing: 0.1em; margin-bottom: 16px; }
+    .process-title { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 12px; }
+    .process-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; font-weight: 300; }
+
+    .cta-section { padding: 120px 48px; text-align: center; position: relative; overflow: hidden; border-top: 1px solid var(--border); }
+    .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(180,255,100,0.05) 0%, transparent 70%); pointer-events: none; }
+    .cta-label { font-family: var(--mono); font-size: 11px; color: var(--lime); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px; }
+    .cta-title { font-family: var(--serif); font-size: clamp(40px,6vw,80px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .cta-title em { font-style: italic; color: var(--lime); }
+    .cta-sub { font-size: 15px; color: var(--text-dim); font-weight: 300; margin-bottom: 12px; }
+    .cta-notion-hint { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 48px; letter-spacing: 0.04em; }
+    .cta-notion-hint a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; padding: 16px 36px; background: var(--lime); color: var(--bg); text-decoration: none; text-transform: uppercase; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; padding: 16px 36px; border: 1px solid var(--border); color: var(--text-dim); text-decoration: none; text-transform: uppercase; transition: all 0.2s; }
+    .btn-secondary:hover { border-color: var(--lime); color: var(--lime); }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-name { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--lime); }
+
+    @media (max-width: 1000px) {
+      nav { padding: 16px 24px; } .nav-links { display: none; }
+      .hero { padding: 0 24px 60px; } .hero-sub { flex-direction: column; gap: 32px; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .workflows-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2,1fr); }
+      .process-grid { grid-template-columns: repeat(2,1fr); }
+      .cta-section { padding: 80px 24px; }
+      footer { flex-direction: column; gap: 24px; padding: 32px 24px; }
+    }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stack-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="#" class="nav-logo">B.EGUIGUREN</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+    <a href="https://calendar.app.google/crrhePXQvHbFcjsx9" target="_blank" class="nav-cta">Let's Talk →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-line"></div>
+    <div class="hero-bg-line2"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-status">Available · Lisbon, Portugal</div>
+    <h1>Building <em>GTM machines</em><br />&amp; automations</h1>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-label">00 — About</div>
+    <h2 class="section-title">GTM engineer.<br /><em>Not a consultant.</em></h2>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm Bernardo Eguiguren — a GTM Engineer and AI-powered growth specialist in the field. I design and build end-to-end revenue systems for B2B startups and agencies: from Clay enrichment pipelines and AI-driven outbound, to CRM architecture and full-funnel RevOps automation. I sit at the intersection of commercial thinking and technical execution — building infrastructure that lets your team close deals instead of doing ops.
+      </p>
+      <div class="about-aside">
+        <div class="about-aside-item">
+          <span class="aside-label">Specialty</span>
+          <span class="aside-value">Full-funnel RevOps + AI Outbound, personal and personalized automations</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Experience</span>
+          <span class="aside-value">2+ years · B2B SaaS · Agencies</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Core Work</span>
+          <span class="aside-value">Outbound systems · CRM architecture · AI automation · RevOps</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Who I Work With</span>
+          <span class="aside-value">B2B SaaS startups · Agencies · Growth-stage companies</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Ways I Could Work</span>
+          <span class="aside-value">Freelance · Part-time · Full-time</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Contract Type</span>
+          <span class="aside-value">Contract · Part-time · Projects · Full-time</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Languages</span>
+          <span class="aside-value">English · Spanish · Italian</span>
+        </div>
+        <div class="about-aside-item">
+          <span class="aside-label">Employment Type</span>
+          <span class="aside-value">Remote Only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <div style="padding: 48px 48px 16px; background: var(--bg); border-top: 1px solid var(--border);">
+    <div class="section-label">01 — Some Results</div>
+  </div>
+  <div class="stats" id="results">
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.5 8.5c-.5-.8-1.4-1.5-2.5-1.5-1.7 0-3 1.3-3 3s1.3 3 3 3c1.1 0 2 .7 2.5 1.5"/><line x1="12" y1="6" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="18"/></svg>
+      </div>
+      <div class="stat-num">€400K+</div>
+      <div class="stat-label">ARR driven<br />to companies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Clients helped<br />companies obtain</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="stat-num">~6%</div>
+      <div class="stat-label">Response rate across<br />LinkedIn &amp; Email campaigns</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="stat-num">20h+</div>
+      <div class="stat-label">Saved per week for<br />BDRs, AEs, SDRs &amp; CEOs</div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="section" id="work" style="padding-top:80px">
+    <div class="section-label">02 — Selected Work</div>
+    <h2 class="section-title">Systems I <em>created</em><br />and helped create</h2>
+    <div class="workflows-grid">
+
+      <div class="workflow-card">
+        <div class="workflow-num">WF-001 · N8N + Lemlist + OpenAI</div>
+        <div class="workflow-title">AI Reply Agent & Automated Demo Booking</div>
+        <div class="workflow-desc">A multi-part AI system that automatically replies and conversates with prospects from all outbound campaigns, classifies intent via LLM and autonomously books demos by checking live calendar availability — zero human involvement, 24/7.</div>
+        <div class="workflow-stack">
+          <span class="tag">N8N</span><span class="tag">Lemlist</span><span class="tag">OpenAI GPT-4</span><span class="tag">HubSpot</span><span class="tag">Google Calendar</span><span class="tag">Supabase Vector</span><span class="tag">Slack</span>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="workflow-num">WF-002 · N8N + OpenAI + HubSpot</div>
+        <div class="workflow-title">Automated Pre-Demo Research Documents</div>
+        <div class="workflow-desc">Triggered the moment a demo lands on the calendar — pulls CRM deal data, researches the company via AI web agents, synthesizes past notes and attachments, and delivers a custom briefing doc to the AE. Turned 45 minutes of manual prep into under 3.</div>
+        <div class="workflow-stack">
+          <span class="tag">N8N</span><span class="tag">OpenAI</span><span class="tag">HubSpot</span><span class="tag">Google Calendar</span><span class="tag">Google Docs</span><span class="tag">Tavily AI</span>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="workflow-num">WF-003 · N8N + Lemlist + Google</div>
+        <div class="workflow-title">Monthly Campaign Performance Reports (Auto-Generated)</div>
+        <div class="workflow-desc">Pulls all campaign stats, computes rates, runs GPT-4 analysis, builds a formatted HTML report, converts to PDF, uploads to Drive, and emails to stakeholders — fully automated, monthly, zero-touch. Replaced 6–8 hours of manual reporting work.</div>
+        <div class="workflow-stack">
+          <span class="tag">N8N</span><span class="tag">Lemlist API</span><span class="tag">OpenAI</span><span class="tag">Google Sheets</span><span class="tag">PDFShift</span><span class="tag">Gmail</span>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="workflow-num">WF-004 · Clay + HubSpot + Lemlist + N8N</div>
+        <div class="workflow-title">Full AI-Driven Prospecting Pipeline</div>
+        <div class="workflow-desc">End-to-end GTM architecture with Clay: finding leads, classifying them, catching signals, prioritizing, enriching, segmenting, and personalized reaching out.</div>
+        <div class="workflow-stack">
+          <span class="tag">Clay</span><span class="tag">HubSpot</span><span class="tag">Lemlist</span><span class="tag">N8N</span><span class="tag">Apollo</span><span class="tag">LinkedIn Sales Nav</span>
+        </div>
+      </div>
+
+<a href="YOUR_NOTION_LINK_HERE" target="_blank" class="workflow-card-more">
+        <div class="more-label">And many more...</div>
+        <div class="more-sub">Inbound capture & lead scoring · Website form automation · CRM cleanup & governance · Multi-touch outbound sequences · Knowledge base agents · Reporting pipelines & dashboards</div>
+        <div class="more-arrow">→ See full case studies on Notion</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="section stack-section" id="stack">
+    <div class="section-label">03 — Tech Stack</div>
+    <h2 class="section-title">Tools I <em>master</em></h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-category">Lead Intelligence</div><div class="stack-tools">Clay · Apollo · LinkedIn Sales Navigator</div></div>
+      <div class="stack-item"><div class="stack-category">Outbound Execution</div><div class="stack-tools">Lemlist · Instantly</div></div>
+      <div class="stack-item"><div class="stack-category">Automation & Orchestration</div><div class="stack-tools">N8N · Make (Integromat)</div></div>
+      <div class="stack-item"><div class="stack-category">CRM</div><div class="stack-tools">HubSpot · Pipedrive</div></div>
+      <div class="stack-item"><div class="stack-category">AI & LLMs</div><div class="stack-tools">LLMs · Perplexity</div></div>
+      <div class="stack-item"><div class="stack-category">Data & Reporting</div><div class="stack-tools">Google Docs · Google Sheets · PDFs</div></div>
+      <div class="stack-item"><div class="stack-category">Communication & Ops</div><div class="stack-tools">Slack · Gmail</div></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="section-label">04 — How I Work</div>
+    <h2 class="section-title">From brief to <em>running system</em></h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <div class="process-title">Audit & Diagnose</div>
+        <div class="process-desc">Map your current GTM motion, identify gaps, and find the highest-leverage automations for your stage and team size.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <div class="process-title">Design the Stack</div>
+        <div class="process-desc">Architect the full system — data sources, enrichment layers, outbound sequences, CRM flows, and handoff logic.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <div class="process-title">Build & Integrate</div>
+        <div class="process-desc">Build everything end-to-end inside your existing tools. Tested, documented, and ready to scale from day one.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <div class="process-title">Optimize & Hand Off</div>
+        <div class="process-desc">Monitor early performance, tune triggers and copy, then hand off with SOPs your team can run independently.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-label">Ready to scale?</div>
+    <h2 class="cta-title">Let's build your<br /><em>revenue engine</em></h2>
+    <p class="cta-sub">B2B SaaS · Agencies · Growth-stage startups</p>
+    <p class="cta-notion-hint">Want the full picture? <a href="YOUR_NOTION_LINK_HERE" target="_blank">See all case studies & system breakdowns →</a></p>
+    <div class="cta-buttons">
+      <a href="https://calendar.app.google/crrhePXQvHbFcjsx9" target="_blank" class="btn-primary">Book a Free Audit →</a>
+      <a href="https://linkedin.com/in/bernardo-eguiguren-63992a217" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+      <a href="YOUR_NOTION_LINK_HERE" target="_blank" class="btn-secondary">Full Portfolio ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-name">© 2026 Bernardo Eguiguren · GTM Engineer · Lisbon, Portugal</div>
+    <div class="footer-links">
+      <a href="https://calendar.app.google/crrhePXQvHbFcjsx9" target="_blank">Book a Call</a>
+      <a href="https://linkedin.com/in/bernardo-eguiguren-63992a217" target="_blank">LinkedIn</a>
+      <a href="YOUR_NOTION_LINK_HERE" target="_blank">Notion</a>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mouseX=0,mouseY=0,ringX=0,ringY=0;
+    document.addEventListener('mousemove',(e)=>{
+      mouseX=e.clientX;mouseY=e.clientY;
+      cursor.style.left=mouseX-4+'px';cursor.style.top=mouseY-4+'px';
+    });
+    function animateRing(){
+      ringX+=(mouseX-ringX-16)*0.12;ringY+=(mouseY-ringY-16)*0.12;
+      ring.style.left=ringX+'px';ring.style.top=ringY+'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a,button').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.borderColor='rgba(180,255,100,0.6)';});
+      el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.borderColor='rgba(180,255,100,0.4)';});
+    });
+    const observer=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}
+      });
+    },{threshold:0.08});
+    document.querySelectorAll('.workflow-card,.workflow-card-more,.stat-item,.stack-item,.process-
